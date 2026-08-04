@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenType</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main class="panel">
+      <div class="controls primary-controls">
+        <button
+          id="autoButton"
+          class="auto-button"
+          type="button"
+          aria-pressed="true"
+          title="カーニングが「メトリクス」のときだけ自動的にオンにします"
+        >A</button>
+
+        <label class="metric-toggle">
+          <input id="metricsCheckbox" type="checkbox">
+          <span>プロポーショナルメトリクス</span>
+        </label>
+
+        <button
+          id="optionsToggle"
+          class="options-toggle"
+          type="button"
+          aria-controls="openTypeOptions"
+          aria-expanded="false"
+          title="オプションを表示"
+        ><span class="options-arrow" aria-hidden="true"></span></button>
+      </div>
+
+      <section id="openTypeOptions" class="open-type-options" hidden>
+        <div class="select-row">
+          <label for="figureStyle">数字：</label>
+          <select id="figureStyle">
+            <option value="default">デフォルトの数字</option>
+            <option value="proportionalLining">プロポーショナルライニング数字</option>
+            <option value="proportionalOldstyle">プロポーショナルオールドスタイル数字</option>
+            <option value="tabularLining">等幅ライニング数字</option>
+            <option value="tabularOldstyle">等幅オールドスタイル数字</option>
+          </select>
+        </div>
+
+        <div class="select-row">
+          <label for="openTypePosition">位置：</label>
+          <select id="openTypePosition">
+            <option value="normal">デフォルトの位置</option>
+            <option value="otSuperscript">上付き文字</option>
+            <option value="otSubscript">下付き文字</option>
+            <option value="numerator">分子</option>
+            <option value="denominator">分母</option>
+          </select>
+        </div>
+
+        <div id="featureButtons" class="feature-buttons">
+          <button type="button" class="feature-button icon-ligature" data-property="ligatures" data-tooltip="欧文合字" aria-label="欧文合字">fi</button>
+          <button type="button" class="feature-button icon-discretionary" data-property="otfDiscretionaryLigature" data-tooltip="任意の合字" aria-label="任意の合字">ﬆ</button>
+          <button type="button" class="feature-button icon-contextual" data-property="otfContextualAlternate" data-tooltip="前後関係に依存する字形" aria-label="前後関係に依存する字形">ca</button>
+          <button type="button" class="feature-button icon-swash" data-property="otfSwash" data-tooltip="スワッシュ字形" aria-label="スワッシュ字形">A</button>
+          <button type="button" class="feature-button icon-stylistic" data-property="otfStylisticAlternate" data-tooltip="デザインの異なる字形" aria-label="デザインの異なる字形">a</button>
+          <button type="button" class="feature-button icon-titling" data-property="otfTitling" data-tooltip="タイトル用字形" aria-label="タイトル用字形">T</button>
+          <button type="button" class="feature-button icon-ordinal" data-property="otfOrdinal" data-tooltip="上付き序数表記" aria-label="上付き序数表記">1<sup>st</sup></button>
+          <button type="button" class="feature-button icon-fraction" data-property="otfFraction" data-tooltip="スラッシュを用いた分数" aria-label="スラッシュを用いた分数">½</button>
+          <button type="button" class="feature-button icon-zero" data-property="otfSlashedZero" data-tooltip="スラッシュ付きゼロ" aria-label="スラッシュ付きゼロ">0̸</button>
+        </div>
+
+        <div class="option-checks">
+          <label>
+            <input id="hvKana" type="checkbox" data-property="otfHVKana">
+            <span>横または縦組み用かな</span>
+          </label>
+          <label>
+            <input id="romanItalics" type="checkbox" data-property="otfRomanItalics">
+            <span>欧文イタリック</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <div id="featureTooltip" class="feature-tooltip" role="tooltip" hidden></div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>

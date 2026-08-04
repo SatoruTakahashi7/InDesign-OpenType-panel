@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest
+  ExtensionBundleId="com.gyahtei.indesign.proportionalmetrics"
+  ExtensionBundleVersion="1.2.0"
+  Version="7.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <ExtensionList>
+    <Extension
+      Id="com.gyahtei.indesign.proportionalmetrics.panel.v3"
+      Version="1.2.0"/>
+  </ExtensionList>
+
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="IDSN" Version="[19.0,99.9]"/>
+    </HostList>
+    <LocaleList>
+      <Locale Code="All"/>
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="11.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+
+  <DispatchInfoList>
+    <Extension Id="com.gyahtei.indesign.proportionalmetrics.panel.v3">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./client/index.html</MainPath>
+          <ScriptPath>./host/index.jsx</ScriptPath>
+          <CEFCommandLine/>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>OpenType</Menu>
+          <Geometry>
+            <Size>
+              <Height>34</Height>
+              <Width>292</Width>
+            </Size>
+            <MinSize>
+              <Height>32</Height>
+              <Width>210</Width>
+            </MinSize>
+            <MaxSize>
+              <Height>250</Height>
+              <Width>1200</Width>
+            </MaxSize>
+          </Geometry>
+          <Icons>
+            <Icon Type="Normal">./icons/proportional-metrics.png</Icon>
+            <Icon Type="RollOver">./icons/proportional-metrics.png</Icon>
+            <Icon Type="DarkNormal">./icons/proportional-metrics-dark.png</Icon>
+            <Icon Type="DarkRollOver">./icons/proportional-metrics-dark.png</Icon>
+          </Icons>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

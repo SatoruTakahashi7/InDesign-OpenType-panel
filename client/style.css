@@ -1,0 +1,291 @@
+:root {
+  --host-background: #323232;
+  --host-text: #e6e6e6;
+  --host-control-background: #4a4a4a;
+  --host-border: #747474;
+  --host-accent: #1473e6;
+  --tooltip-background: #f6f6d5;
+  --tooltip-text: #202020;
+  --tooltip-border: #777;
+  font-family: var(--host-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--host-text);
+  background: var(--host-background);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.panel {
+  display: block;
+  width: 100%;
+  padding: 3px 7px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 24px;
+}
+
+.auto-button {
+  display: inline-flex;
+  flex: 0 0 19px;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid var(--host-border);
+  border-radius: 50%;
+  color: var(--host-text);
+  background: var(--host-control-background);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: default;
+}
+
+.auto-button[aria-pressed="true"] {
+  border-color: var(--host-accent);
+  color: var(--host-accent-text, #fff);
+  background: var(--host-accent);
+}
+
+.auto-button:disabled {
+  opacity: 0.45;
+}
+
+.metric-toggle {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  user-select: none;
+}
+
+.metric-toggle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#metricsCheckbox {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--host-accent);
+}
+
+.options-toggle {
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--host-text);
+  background: transparent;
+}
+
+.options-toggle:hover,
+.options-toggle:focus {
+  border-color: var(--host-border);
+  background: var(--host-control-background);
+  outline: none;
+}
+
+.options-arrow {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.options-toggle[aria-expanded="true"] .options-arrow {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.open-type-options {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--host-border);
+}
+
+.open-type-options[hidden] {
+  display: none;
+}
+
+.select-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.select-row label {
+  color: var(--host-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.select-row select {
+  width: 100%;
+  min-width: 0;
+  height: 25px;
+  padding: 1px 24px 1px 6px;
+  border: 1px solid var(--host-border);
+  border-radius: 2px;
+  color: var(--host-text);
+  background: var(--host-control-background);
+  font-size: 12px;
+}
+
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 6px 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--host-border);
+  border-bottom: 1px solid var(--host-border);
+}
+
+.feature-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--host-text);
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.feature-button:hover {
+  border-color: var(--host-border);
+  background: var(--host-control-background);
+  opacity: 1;
+}
+
+.feature-button.active {
+  border-color: var(--host-border);
+  color: var(--host-accent-text);
+  background: var(--host-accent);
+  opacity: 1;
+}
+
+.feature-button.mixed {
+  border-color: var(--host-accent);
+  background: linear-gradient(
+    135deg,
+    var(--host-accent) 0%,
+    var(--host-accent) 50%,
+    transparent 50%,
+    transparent 100%
+  );
+  opacity: 1;
+}
+
+.feature-button:disabled,
+.option-checks input:disabled,
+.select-row select:disabled {
+  opacity: 0.38;
+}
+
+.feature-button sup {
+  font-size: 8px;
+  line-height: 1;
+}
+
+.feature-tooltip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 230px;
+  padding: 4px 7px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 2px;
+  color: var(--tooltip-text);
+  background: var(--tooltip-background);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  font-family: var(--host-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.feature-tooltip[hidden] {
+  display: none;
+}
+
+.icon-contextual,
+.icon-stylistic {
+  font-style: italic;
+}
+
+.icon-swash {
+  font-style: italic;
+}
+
+.option-checks {
+  display: grid;
+  gap: 5px;
+  padding-top: 1px;
+}
+
+.option-checks label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 19px;
+  font-size: 12px;
+  user-select: none;
+}
+
+.option-checks input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--host-accent);
+}
